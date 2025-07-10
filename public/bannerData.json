@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "title": "🎓 100% Scholarships Available",
+    "description": "Apply before July 31 to secure your seat and unlock full tuition coverage.",
+    "backgroundColor": "#4C7ED6",
+    "textColor": "#FFFFFF",
+    "highlightColor": "#F4D58D",
+    "image": "https://res.cloudinary.com/dtjfophkh/image/upload/v1752142229/banner01_le1z43.jpg",
+    "alignment": "left"
+  },
+  {
+    "id": 2,
+    "title": "📢 Summer Scholarship Programs",
+    "description": "Over 200+ institutions offering verified scholarships for the summer 2025 intake.",
+    "backgroundColor": "#8E9AAF",
+    "textColor": "#FFFFFF",
+    "highlightColor": "#F4D58D",
+    "image": "https://res.cloudinary.com/dtjfophkh/image/upload/v1752142234/banner04_ytsmou.jpg",
+    "alignment": "right"
+  },
+  {
+    "id": 3,
+    "title": "🚀 Launch Your Dream Career",
+    "description": "Apply for skill-based scholarships that lead directly to internship & job placements.",
+    "backgroundColor": "#2E2E2E",
+    "textColor": "#FFFFFF",
+    "highlightColor": "#F4D58D",
+    "image": "https://res.cloudinary.com/dtjfophkh/image/upload/v1752142220/banner03_omu4kc.jpg",
+    "alignment": "center"
+  }
+]
