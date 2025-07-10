@@ -5,6 +5,11 @@ import Home from "../pages/Home";
 import AuthLayout from "../layouts/AuthLayout";
 import SignUp from "../features/auth/pages/SignUp";
 import SignIn from "../features/auth/pages/SignIn";
+import AllScholarship from "../features/allScholarship/pages/AllScholarship";
+import TermsAndConditions from "../pages/TermsAndConditions";
+import PrivateRoute from "./PrivateRoute";
+import DashboardLayout from "../layouts/DashboardLayout";
+import Dashboard from "../features/dashboard/Dashboard";
 
 export const router = createBrowserRouter([
   {
@@ -15,6 +20,14 @@ export const router = createBrowserRouter([
         {
             index: true,
             Component: Home
+        },
+        {
+          path: "/all-scholarship",
+          Component: AllScholarship
+        },
+        {
+          path: "/terms-conditions",
+          Component: TermsAndConditions
         }
     ]
   },
@@ -29,6 +42,16 @@ export const router = createBrowserRouter([
       {
         path: "signin",
         Component: SignIn
+      }
+    ]
+  },
+  {
+    path: "/dashboard",
+    element: <PrivateRoute><DashboardLayout></DashboardLayout></PrivateRoute>,
+    children: [
+      {
+        index: true,
+        element: <PrivateRoute><Dashboard></Dashboard></PrivateRoute>
       }
     ]
   }

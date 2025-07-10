@@ -43,7 +43,7 @@ const Navbar = () => {
                             </>
                         ) : (
                             <>
-                                <Link to={'/auth/signin'} className="btn hover:bg-secondary hover:text-white mr-2">SignIn</Link>
+                                <Link to={'/auth/signin'} className="btn bg-primary hover:bg-secondary text-white mr-2">SignIn</Link>
                             </>
                         )
                     }
@@ -57,7 +57,7 @@ const Navbar = () => {
                             </>
                         ) : (
                             <>
-                                <Link to={'/auth/signin'} className="btn hover:bg-secondary hover:text-white mr-2">SignIn</Link>
+                                <Link to={'/auth/signin'} className="btn bg-primary hover:bg-secondary text-white mr-2">SignIn</Link>
                             </>
                         )
                     }
