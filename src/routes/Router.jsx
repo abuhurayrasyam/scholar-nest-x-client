@@ -10,6 +10,7 @@ import TermsAndConditions from "../pages/TermsAndConditions";
 import PrivateRoute from "./PrivateRoute";
 import DashboardLayout from "../layouts/DashboardLayout";
 import Dashboard from "../features/dashboard/Dashboard";
+import AddScholarship from "../features/dashboard/moderator/pages/AddScholarship";
 
 export const router = createBrowserRouter([
   {
@@ -52,6 +53,10 @@ export const router = createBrowserRouter([
       {
         index: true,
         element: <PrivateRoute><Dashboard></Dashboard></PrivateRoute>
+      },
+      {
+        path: "add-scholarship",
+        element: <PrivateRoute><AddScholarship></AddScholarship></PrivateRoute>
       }
     ]
   }

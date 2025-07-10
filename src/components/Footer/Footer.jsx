@@ -6,7 +6,7 @@ import { Link } from 'react-router';
 
 const Footer = () => {
     return (
-        <footer className="bg-base-100 shadow-xl text-base-content">
+        <footer className="bg-base-200 shadow-xl text-base-content">
             <div className="footer sm:footer-horizontal w-11/12 mx-auto p-5 lg:justify-around text-neutral">
                 <nav>
                     <h6 className="footer-title">Contact</h6>

@@ -31,6 +31,7 @@ const SignUp = () => {
       const base64Image = await toBase64(data.photo[0]);
       const uploadRes = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/upload-image`, {
         image: base64Image,
+        type: 'profile-photo',
       });
       const imageUrl = uploadRes.data.imageUrl;
 

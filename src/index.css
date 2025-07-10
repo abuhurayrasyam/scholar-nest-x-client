@@ -6,9 +6,9 @@ themes: light --default;
 @plugin "daisyui/theme" {
   name: "light";
   default: true;
-  --color-base-100:   #FAFAFA;
+  --color-base-100:   #E5E7EB;
   --color-base-200:   #FAFAFA;
-  --color-base-300:   #E5E7EB;
+  --color-base-300:   #F3F4F6;
   --color-primary:    #4C7ED6;
   --color-secondary:  #8E9AAF;
   --color-accent:     #F4D58D;

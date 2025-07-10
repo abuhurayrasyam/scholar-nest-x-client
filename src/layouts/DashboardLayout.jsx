@@ -8,6 +8,7 @@ const DashboardLayout = () => {
     const navLinks = (
         <>
             <NavLink to="/dashboard" end className="flex text-sm md:text-xl items-center gap-2 mb-2"><FaHome /> Home</NavLink>
+            <NavLink to="/dashboard/add-scholarship" className="flex text-sm md:text-xl items-center gap-2 mb-2"><FaHome /> Add Scholarship</NavLink>
         </>
     )
 
@@ -16,7 +17,7 @@ const DashboardLayout = () => {
             <input id="my-drawer-2" type="checkbox" className="drawer-toggle" />
             <div className="drawer-content flex flex-col">
 
-                <div className="navbar bg-base-100 w-full ">
+                <div className="navbar bg-base-200 w-full ">
                     <div className="flex-none ">
                         <label htmlFor="my-drawer-2" aria-label="open sidebar" className="btn btn-square btn-ghost lg:hidden">
                             <svg
@@ -36,7 +37,7 @@ const DashboardLayout = () => {
                     </div>
                     <div className="mx-2 flex-1 px-2 lg:hidden text-primary font-bold">Dashboard</div>
                 </div>
-                <div className='bg-[#f3f4f6] min-h-screen'>
+                <div className='bg-base-100 min-h-screen'>
                     <Outlet></Outlet>
                 </div>
             </div>
