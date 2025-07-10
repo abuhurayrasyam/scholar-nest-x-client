@@ -6,8 +6,18 @@ themes: light --default;
 @plugin "daisyui/theme" {
   name: "light";
   default: true;
-  --color-primary:   #FFFFFF;
-  --color-secondary: #FFFFFF;
-  --color-accent:    #FFFFFF;
-  --color-neutral:   #FFFFFF;
+  --color-base-100:   #FAFAFA;
+  --color-base-200:   #FAFAFA;
+  --color-base-300:   #E5E7EB;
+  --color-primary:    #4C7ED6;
+  --color-secondary:  #8E9AAF;
+  --color-accent:     #F4D58D;
+  --color-neutral:    #2E2E2E;
+  --color-success:    #6FCF97;
+  --color-warning:    #F2994A;
+  --color-error:      #EB5757;
+}
+
+a.active{
+  @apply text-primary;
 }
