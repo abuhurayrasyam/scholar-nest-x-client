@@ -5,7 +5,7 @@ import Home from "../pages/Home";
 import AuthLayout from "../layouts/AuthLayout";
 import SignUp from "../features/auth/pages/SignUp";
 import SignIn from "../features/auth/pages/SignIn";
-import AllScholarship from "../features/allScholarship/pages/AllScholarship";
+import AllScholarships from "../features/allScholarships/pages/AllScholarships";
 import TermsAndConditions from "../pages/TermsAndConditions";
 import PrivateRoute from "./PrivateRoute";
 import DashboardLayout from "../layouts/DashboardLayout";
@@ -24,7 +24,7 @@ export const router = createBrowserRouter([
         },
         {
           path: "/all-scholarship",
-          Component: AllScholarship
+          Component: AllScholarships
         },
         {
           path: "/terms-conditions",
