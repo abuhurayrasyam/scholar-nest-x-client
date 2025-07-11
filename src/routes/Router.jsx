@@ -7,6 +7,8 @@ import SignUp from "../features/auth/pages/SignUp";
 import SignIn from "../features/auth/pages/SignIn";
 import AllScholarships from "../features/scholarships/pages/AllScholarships";
 import ScholarshipDetails from "../features/scholarships/pages/ScholarshipDetails";
+import ApplyScholarshipForm from "../features/scholarships/pages/ApplyScholarshipForm";
+import Payment from "../features/payment/pages/Payment";
 import TermsAndConditions from "../pages/TermsAndConditions";
 import PrivateRoute from "./PrivateRoute";
 import DashboardLayout from "../layouts/DashboardLayout";
@@ -30,6 +32,14 @@ export const router = createBrowserRouter([
         {
           path: "/all-scholarship/:id",
           element: <PrivateRoute><ScholarshipDetails></ScholarshipDetails></PrivateRoute>
+        },
+        {
+          path: "/apply-scholarship/:id",
+          element: <PrivateRoute><ApplyScholarshipForm></ApplyScholarshipForm></PrivateRoute>
+        },
+        {
+          path: "/payment/:applicationId",
+          element: <PrivateRoute><Payment></Payment></PrivateRoute>
         },
         {
           path: "/terms-conditions",

@@ -1,4 +1,5 @@
 import { FaMapMarkerAlt, FaCalendarAlt, FaMoneyBillWave, FaBookOpen, FaUniversity } from "react-icons/fa";
+import { Link } from "react-router";
 
 const ScholarshipDetailsCardCompact = ({ scholarship }) => {
   return (
@@ -38,12 +39,14 @@ const ScholarshipDetailsCardCompact = ({ scholarship }) => {
         <DetailRowCompact icon={<FaMoneyBillWave className="text-accent" />} label="Tuition Fee" value={`$${scholarship?.tuitionFees || "N/A"}`} />
         <DetailRowCompact icon={<FaCalendarAlt className="text-accent" />} label="Post Date" value={new Date(scholarship?.postDate).toLocaleDateString()} />
 
-        <button
-          type="button"
-          className="mt-4 w-full py-3 rounded-sm bg-primary text-white text-base font-semibold hover:bg-secondary transition"
-        >
-          Apply Scholarship
-        </button>
+        <Link to={`/apply-scholarship/${scholarship?._id}`}>
+          <button
+            type="button"
+            className="mt-4 w-full py-3 rounded-sm bg-primary text-white text-base font-semibold hover:bg-secondary transition"
+          >
+            Apply Scholarship
+          </button>
+        </Link>
       </div>
     </div>
   );
