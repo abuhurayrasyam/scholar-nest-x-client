@@ -5,13 +5,13 @@ import Home from "../pages/Home";
 import AuthLayout from "../layouts/AuthLayout";
 import SignUp from "../features/auth/pages/SignUp";
 import SignIn from "../features/auth/pages/SignIn";
-import AllScholarships from "../features/allScholarships/pages/AllScholarships";
+import AllScholarships from "../features/scholarships/pages/AllScholarships";
+import ScholarshipDetails from "../features/scholarships/pages/ScholarshipDetails";
 import TermsAndConditions from "../pages/TermsAndConditions";
 import PrivateRoute from "./PrivateRoute";
 import DashboardLayout from "../layouts/DashboardLayout";
 import Dashboard from "../features/dashboard/Dashboard";
 import AddScholarship from "../features/dashboard/moderator/pages/AddScholarship";
-import ScholarshipDetails from "../features/scholarships/pages/ScholarshipDetails";
 
 export const router = createBrowserRouter([
   {
@@ -29,7 +29,7 @@ export const router = createBrowserRouter([
         },
         {
           path: "/all-scholarship/:id",
-          element: <ScholarshipDetails></ScholarshipDetails>
+          element: <PrivateRoute><ScholarshipDetails></ScholarshipDetails></PrivateRoute>
         },
         {
           path: "/terms-conditions",
