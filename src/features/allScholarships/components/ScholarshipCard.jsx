@@ -38,7 +38,7 @@ const ScholarshipCard = ({ scholarship }) => {
           <FaStar /> Rating: {averageRating?.toFixed(1) || "0.0"}
         </p>
         <Link
-          to={`/scholarships/${_id}`}
+          to={`/all-scholarship/${_id}`}
           className="mt-2 btn btn-secondary text-white btn-sm"
         >
           View Details

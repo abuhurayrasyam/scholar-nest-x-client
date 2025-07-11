@@ -11,6 +11,7 @@ import PrivateRoute from "./PrivateRoute";
 import DashboardLayout from "../layouts/DashboardLayout";
 import Dashboard from "../features/dashboard/Dashboard";
 import AddScholarship from "../features/dashboard/moderator/pages/AddScholarship";
+import ScholarshipDetails from "../features/scholarships/pages/ScholarshipDetails";
 
 export const router = createBrowserRouter([
   {
@@ -25,6 +26,10 @@ export const router = createBrowserRouter([
         {
           path: "/all-scholarship",
           Component: AllScholarships
+        },
+        {
+          path: "/all-scholarship/:id",
+          element: <ScholarshipDetails></ScholarshipDetails>
         },
         {
           path: "/terms-conditions",
