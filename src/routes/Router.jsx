@@ -14,6 +14,9 @@ import PrivateRoute from "./PrivateRoute";
 import DashboardLayout from "../layouts/DashboardLayout";
 import Dashboard from "../features/dashboard/Dashboard";
 import AddScholarship from "../features/dashboard/moderator/pages/AddScholarship";
+import MyApplications from "../features/dashboard/user/pages/MyApplications";
+import EditApplicationForm from "../features/dashboard/user/components/EditApplicationForm";
+import MyApplicationDetails from "../features/dashboard/user/components/MyApplicationDetails";
 
 export const router = createBrowserRouter([
   {
@@ -68,6 +71,18 @@ export const router = createBrowserRouter([
       {
         index: true,
         element: <PrivateRoute><Dashboard></Dashboard></PrivateRoute>
+      },
+      {
+        path: "my-applications",
+        element: <PrivateRoute><MyApplications></MyApplications></PrivateRoute>
+      },
+      {
+        path: "my-application/:id",
+        element: <PrivateRoute><MyApplicationDetails></MyApplicationDetails></PrivateRoute>
+      },
+      {
+        path: "edit-application/:id",
+        element: <PrivateRoute><EditApplicationForm></EditApplicationForm></PrivateRoute>
       },
       {
         path: "add-scholarship",

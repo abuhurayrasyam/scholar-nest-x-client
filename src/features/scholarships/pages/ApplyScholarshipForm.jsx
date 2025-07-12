@@ -81,6 +81,7 @@ const ApplyScholarshipForm = () => {
       applicantEmail: user.email,
       user_id: dbUser?._id,
       scholarship_id: scholarship._id,
+      scholarshipName: scholarship.scholarshipName,
       universityName: scholarship.universityName,
       scholarshipCategory: scholarship.scholarshipCategory,
       subjectCategory: scholarship.subjectCategory,

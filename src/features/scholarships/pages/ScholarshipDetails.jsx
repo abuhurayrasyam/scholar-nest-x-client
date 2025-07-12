@@ -66,21 +66,24 @@ const ScholarshipDetails = () => {
                     <div className="bg-white rounded-xl shadow-md p-6 h-full">
                     <div className="flex items-center gap-3 mb-4">
                         <img
-                        src={review.reviewerImage || "/default-avatar.png"}
-                        alt={review.reviewerName}
+                        src={review.userImage || "/default-avatar.png"}
+                        alt={review.userName}
                         className="w-10 h-10 rounded-full object-cover"
                         />
                         <div>
-                        <h4 className="font-semibold">{review.reviewerName}</h4>
-                        <p className="text-xs text-gray-500">{review.reviewDate}</p>
+                        <h4 className="font-semibold">{review.userName}</h4>
+                        <p className="text-xs text-gray-500">{new Date(review.reviewDate).toLocaleString('en-US', {
+                          dateStyle: 'medium',
+                          timeStyle: 'short',
+                        })}</p>
                         </div>
                     </div>
                     <div className="flex items-center mb-2 text-yellow-500">
-                        {[...Array(review.ratingPoint)].map((_, i) => (
+                        {[...Array(review.rating)].map((_, i) => (
                         <FaStar key={i} />
                         ))}
                     </div>
-                    <p className="text-sm text-gray-700">{review.reviewComment}</p>
+                    <p className="text-sm text-gray-700">{review.comment}</p>
                     </div>
                 </SwiperSlide>
                 ))}
