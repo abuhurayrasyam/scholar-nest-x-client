@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useParams, useNavigate } from "react-router";
 import Swal from "sweetalert2";
@@ -12,6 +12,17 @@ const ApplyScholarshipForm = () => {
   const navigate = useNavigate();
   const { user } = useContext(AuthContext);
   const axiosSecure = useAxiosSecure();
+  const [dbUser, setDbUser] = useState(null);
+
+  useEffect(() => {
+    const fetchDbUser = async () => {
+        const res = await axiosSecure.get(`/users/${user.email}`);
+        setDbUser(res.data);
+    };
+    if (user?.email) {
+      fetchDbUser();
+    }
+  }, [user, axiosSecure]);
 
   const { data: scholarship, isLoading: loadingScholarship } = useQuery({
     queryKey: ["scholarship", id],
@@ -68,7 +79,7 @@ const ApplyScholarshipForm = () => {
       photo: imageUrl,
       applicantName: user.displayName,
       applicantEmail: user.email,
-      user_id: user.mongoId,
+      user_id: dbUser?._id,
       scholarship_id: scholarship._id,
       universityName: scholarship.universityName,
       scholarshipCategory: scholarship.scholarshipCategory,
