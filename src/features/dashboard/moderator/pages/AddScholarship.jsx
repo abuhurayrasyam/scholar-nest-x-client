@@ -45,6 +45,9 @@ const AddScholarship = () => {
   const onSubmit = async (data) => {
     const scholarship = {
       ...data,
+      applicationFees: Number(data.applicationFees),
+      serviceCharge: Number(data.serviceCharge),
+      deadline: new Date(data.deadline).toISOString(),
       logo: imageUrl,
       postDate: new Date().toISOString(),
     };
