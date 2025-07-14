@@ -17,6 +17,7 @@ import AddScholarship from "../features/dashboard/moderator/pages/AddScholarship
 import MyApplications from "../features/dashboard/user/pages/MyApplications";
 import EditApplicationForm from "../features/dashboard/user/components/EditApplicationForm";
 import MyApplicationDetails from "../features/dashboard/user/components/MyApplicationDetails";
+import MyReviews from "../features/dashboard/user/pages/MyReviews";
 
 export const router = createBrowserRouter([
   {
@@ -83,6 +84,10 @@ export const router = createBrowserRouter([
       {
         path: "edit-application/:id",
         element: <PrivateRoute><EditApplicationForm></EditApplicationForm></PrivateRoute>
+      },
+      {
+        path: "my-reviews",
+        element: <PrivateRoute><MyReviews></MyReviews></PrivateRoute>
       },
       {
         path: "add-scholarship",
