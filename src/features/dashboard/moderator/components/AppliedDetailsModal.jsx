@@ -27,6 +27,7 @@ const AppliedDetailsModal = ({ isOpen, onClose, application }) => {
     photo,
     cancelledAt,
     updatedAt,
+    deadline
   } = application;
 
   const status = applicationStatus?.charAt(0).toUpperCase() + applicationStatus?.slice(1);
@@ -58,6 +59,7 @@ const AppliedDetailsModal = ({ isOpen, onClose, application }) => {
           <p><strong>Subject Category:</strong> {subjectCategory}</p>
           <p><strong>Application Fees:</strong> ${applicationFees || 0}</p>
           <p><strong>Service Charge:</strong> ${serviceCharge || 0}</p>
+          <p><strong>Deadline:</strong> {deadline}</p>
           <p><strong>Payment Status:</strong> {payment_status?.charAt(0).toUpperCase() + payment_status?.slice(1)}</p>
           <p><strong>Status:</strong> {status}</p>
           <p><strong>Applied At:</strong> {new Date(appliedAt).toLocaleString()}</p>

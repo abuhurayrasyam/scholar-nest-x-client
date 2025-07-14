@@ -12,6 +12,7 @@ const AllAppliedScholarships = () => {
   const [selectedApplication, setSelectedApplication] = useState(null);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
+  const [sortBy, setSortBy] = useState("appliedAt");
 
   const {
     data: applications,
@@ -56,11 +57,36 @@ const AllAppliedScholarships = () => {
     }
   };
 
-  if (isLoading) return <Loading></Loading>;
+  if (isLoading) return <Loading />;
+
+  // Sort applications
+  const sortedApps = [...applications]?.sort((a, b) => {
+    if (sortBy === "appliedAt") {
+      return new Date(b.appliedAt) - new Date(a.appliedAt);
+    } else if (sortBy === "deadline") {
+      return new Date(a.scholarshipDeadline) - new Date(b.scholarshipDeadline);
+    } else {
+      return 0;
+    }
+  });
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold text-center mb-8 text-primary">All Applied Scholarships</h1>
+      <h1 className="text-3xl font-bold text-center mb-4 text-primary">
+        All Applied Scholarships
+      </h1>
+
+      {/* Filter Dropdown */}
+      <div className="flex justify-center mb-6">
+        <select
+          value={sortBy}
+          onChange={(e) => setSortBy(e.target.value)}
+          className="select select-bordered w-full max-w-xs"
+        >
+          <option value="appliedAt">Sort by Applied Date (Newest)</option>
+          <option value="deadline">Sort by Scholarship Deadline (Soonest)</option>
+        </select>
+      </div>
 
       <div className="overflow-x-auto">
         <table className="table table-zebra w-full">
@@ -75,7 +101,7 @@ const AllAppliedScholarships = () => {
             </tr>
           </thead>
           <tbody>
-            {applications?.map((app) => (
+            {sortedApps?.map((app) => (
               <tr key={app._id}>
                 <td>{app.applicantName || "N/A"}</td>
                 <td>{app.universityName}</td>
@@ -83,7 +109,7 @@ const AllAppliedScholarships = () => {
                 <td>
                   <span
                     className={`badge ${
-                        app.applicationStatus === "completed"
+                      app.applicationStatus === "completed"
                         ? "badge-success"
                         : app.applicationStatus === "processing"
                         ? "badge-warning"
@@ -91,11 +117,11 @@ const AllAppliedScholarships = () => {
                         ? "badge-error"
                         : "badge-info"
                     }`}
-                    >
+                  >
                     {app.applicationStatus
-                        ? app.applicationStatus.charAt(0).toUpperCase() + app.applicationStatus.slice(1)
-                        : "Pending"}
-                    </span>
+                      ? app.applicationStatus.charAt(0).toUpperCase() + app.applicationStatus.slice(1)
+                      : "Pending"}
+                  </span>
                 </td>
                 <td>{new Date(app.appliedAt).toLocaleDateString()}</td>
                 <td className="flex gap-2">
@@ -127,6 +153,7 @@ const AllAppliedScholarships = () => {
         </table>
       </div>
 
+      {/* Modals */}
       <AppliedDetailsModal
         isOpen={isDetailsOpen}
         onClose={() => setIsDetailsOpen(false)}

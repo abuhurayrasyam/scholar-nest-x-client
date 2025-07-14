@@ -85,6 +85,7 @@ const ApplyScholarshipForm = () => {
       universityName: scholarship.universityName,
       scholarshipCategory: scholarship.scholarshipCategory,
       subjectCategory: scholarship.subjectCategory,
+      deadline: scholarship.deadline,
       appliedAt: new Date().toISOString(),
       applicationStatus: "pending",
       payment_status: "unpaid",
