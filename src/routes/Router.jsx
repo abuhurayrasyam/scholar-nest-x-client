@@ -22,6 +22,7 @@ import MyProfile from "../features/dashboard/profile/pages/MyProfile";
 import ManageScholarships from "../features/dashboard/moderator/pages/ManageScholarships";
 import AllReviews from "../features/dashboard/moderator/pages/AllReviews";
 import AllAppliedScholarships from "../features/dashboard/moderator/pages/AllAppliedScholarships";
+import ManageUsers from "../features/dashboard/admin/pages/ManageUsers";
 
 export const router = createBrowserRouter([
   {
@@ -112,6 +113,10 @@ export const router = createBrowserRouter([
       {
         path: "all-applied-scholarships",
         element: <PrivateRoute><AllAppliedScholarships></AllAppliedScholarships></PrivateRoute>
+      },
+      {
+        path: "manage-users",
+        element: <PrivateRoute><ManageUsers></ManageUsers></PrivateRoute>
       }
     ]
   }

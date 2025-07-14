@@ -15,6 +15,7 @@ const DashboardLayout = () => {
             <NavLink to="/dashboard/manage-scholarships" className="flex text-sm md:text-xl items-center gap-2 mb-2"><FaHome /> Manage Scholarships</NavLink>
             <NavLink to="/dashboard/all-reviews" className="flex text-sm md:text-xl items-center gap-2 mb-2"><FaHome /> All Reviews</NavLink>
             <NavLink to="/dashboard/all-applied-scholarships" className="flex text-sm md:text-xl items-center gap-2 mb-2"><FaHome /> All Applied Scholarships</NavLink>
+            <NavLink to="/dashboard/manage-users" className="flex text-sm md:text-xl items-center gap-2 mb-2"><FaHome /> Manage Users</NavLink>
         </>
     )
 
