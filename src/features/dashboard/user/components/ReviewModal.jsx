@@ -18,6 +18,7 @@ const ReviewModal = ({ isOpen, onClose, scholarship, user }) => {
       scholarshipName: scholarship.scholarshipName || "Unknown",
       universityName: scholarship.universityName,
       universityId: scholarship.scholarship_id,
+      subjectCategory: scholarship.subjectCategory,
       userName: user.displayName,
       userEmail: user.email,
       userImage: user.photoURL || null,

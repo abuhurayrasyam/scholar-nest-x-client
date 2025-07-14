@@ -20,6 +20,7 @@ import MyApplicationDetails from "../features/dashboard/user/components/MyApplic
 import MyReviews from "../features/dashboard/user/pages/MyReviews";
 import MyProfile from "../features/dashboard/profile/pages/MyProfile";
 import ManageScholarships from "../features/dashboard/moderator/pages/ManageScholarships";
+import AllReviews from "../features/dashboard/moderator/pages/AllReviews";
 
 export const router = createBrowserRouter([
   {
@@ -102,6 +103,10 @@ export const router = createBrowserRouter([
       {
         path: "manage-scholarships",
         element: <PrivateRoute><ManageScholarships></ManageScholarships></PrivateRoute>
+      },
+      {
+        path: "all-reviews",
+        element: <PrivateRoute><AllReviews></AllReviews></PrivateRoute>
       }
     ]
   }
