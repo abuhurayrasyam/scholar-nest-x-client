@@ -1,22 +1,49 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { FaEdit, FaTrash } from "react-icons/fa";
 import Swal from "sweetalert2";
 import { AuthContext } from "../../../../contexts/AuthContext/AuthContext";
 import useAxiosSecure from "../../../../hooks/useAxiosSecure";
+import Loading from "../../../../components/Loading";
 
 const MyReviews = () => {
   const { user } = useContext(AuthContext);
   const axiosSecure = useAxiosSecure();
-  const [reviews, setReviews] = useState([]);
+  const queryClient = useQueryClient();
   const [editingReview, setEditingReview] = useState(null);
 
-  useEffect(() => {
-    const fetchReviews = async () => {
+  const { data: reviews = [], isLoading } = useQuery({
+    queryKey: ["reviews", user.email],
+    queryFn: async () => {
       const res = await axiosSecure.get(`/reviews/user/${user.email}`);
-      setReviews(res.data);
-    };
-    fetchReviews();
-  }, [user.email, axiosSecure]);
+      return res.data;
+    },
+    enabled: !!user.email,
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: async (id) => {
+      await axiosSecure.delete(`/reviews/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries(["reviews", user.email]);
+      Swal.fire("Deleted!", "Your review has been deleted.", "success");
+    },
+  });
+
+  const updateMutation = useMutation({
+    mutationFn: async ({ id, updatedReview }) => {
+      return await axiosSecure.patch(`/reviews/${id}`, updatedReview);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries(["reviews", user.email]);
+      setEditingReview(null);
+      Swal.fire("Updated!", "Review updated successfully", "success");
+    },
+    onError: () => {
+      Swal.fire("Error", "Failed to update review", "error");
+    },
+  });
 
   const handleDelete = async (id) => {
     const confirm = await Swal.fire({
@@ -30,9 +57,7 @@ const MyReviews = () => {
     });
 
     if (confirm.isConfirmed) {
-      await axiosSecure.delete(`/reviews/${id}`);
-      setReviews(reviews.filter((r) => r._id !== id));
-      Swal.fire("Deleted!", "Your review has been deleted.", "success");
+      deleteMutation.mutate(id);
     }
   };
 
@@ -46,21 +71,15 @@ const MyReviews = () => {
       reviewDate: new Date().toISOString(),
     };
 
-    try {
-      const res = await axiosSecure.patch(`/reviews/${editingReview._id}`, updatedReview);
-      if (res.data.modifiedCount > 0) {
-        Swal.fire("Updated!", "Review updated successfully", "success");
-        setReviews((prev) =>
-          prev.map((r) =>
-            r._id === editingReview._id ? { ...r, ...updatedReview } : r
-          )
-        );
-        setEditingReview(null);
-      }
-    } catch (err) {
-      Swal.fire("Error", "Failed to update review", err);
-    }
+    updateMutation.mutate({
+      id: editingReview._id,
+      updatedReview,
+    });
   };
+
+  if (isLoading) {
+    return <Loading />;
+  }
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
@@ -111,18 +130,15 @@ const MyReviews = () => {
         </table>
       </div>
 
-      {/* Edit Modal */}
       {editingReview && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-30 z-50">
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-40 z-50">
           <div className="bg-white p-6 rounded-lg shadow-lg w-full max-w-md">
             <h3 className="text-lg font-semibold mb-4 text-center">
               Edit Review
             </h3>
             <form onSubmit={handleEditSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium mb-1">
-                  Rating
-                </label>
+                <label className="block text-sm font-medium mb-1">Rating</label>
                 <input
                   name="rating"
                   defaultValue={editingReview.rating}
@@ -135,9 +151,7 @@ const MyReviews = () => {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium mb-1">
-                  Comment
-                </label>
+                <label className="block text-sm font-medium mb-1">Comment</label>
                 <textarea
                   name="comment"
                   defaultValue={editingReview.comment}

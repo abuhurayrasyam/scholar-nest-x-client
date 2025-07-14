@@ -18,6 +18,7 @@ import MyApplications from "../features/dashboard/user/pages/MyApplications";
 import EditApplicationForm from "../features/dashboard/user/components/EditApplicationForm";
 import MyApplicationDetails from "../features/dashboard/user/components/MyApplicationDetails";
 import MyReviews from "../features/dashboard/user/pages/MyReviews";
+import MyProfile from "../features/dashboard/profile/pages/MyProfile";
 
 export const router = createBrowserRouter([
   {
@@ -72,6 +73,10 @@ export const router = createBrowserRouter([
       {
         index: true,
         element: <PrivateRoute><Dashboard></Dashboard></PrivateRoute>
+      },
+      {
+        path: "my-profile",
+        element: <PrivateRoute><MyProfile></MyProfile></PrivateRoute>
       },
       {
         path: "my-applications",
