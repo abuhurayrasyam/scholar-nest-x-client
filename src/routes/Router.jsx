@@ -23,6 +23,7 @@ import ManageScholarships from "../features/dashboard/moderator/pages/ManageScho
 import AllReviews from "../features/dashboard/moderator/pages/AllReviews";
 import AllAppliedScholarships from "../features/dashboard/moderator/pages/AllAppliedScholarships";
 import ManageUsers from "../features/dashboard/admin/pages/ManageUsers";
+import AdminAnalyticsChart from "../features/dashboard/admin/pages/AdminAnalyticsChart";
 
 export const router = createBrowserRouter([
   {
@@ -117,6 +118,10 @@ export const router = createBrowserRouter([
       {
         path: "manage-users",
         element: <PrivateRoute><ManageUsers></ManageUsers></PrivateRoute>
+      },
+      {
+        path: "admin-analytics-chart",
+        element: <PrivateRoute><AdminAnalyticsChart></AdminAnalyticsChart></PrivateRoute>
       }
     ]
   }
