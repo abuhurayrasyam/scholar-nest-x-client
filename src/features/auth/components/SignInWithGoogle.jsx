@@ -27,6 +27,11 @@ const SignInWithGoogle = () => {
             }
             await axios.post(`${import.meta.env.VITE_API_BASE_URL}/users`, userInfo);
 
+            const tokenRes = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/jwt`, {
+                email: user.email
+            });
+            localStorage.setItem("scholar-nest-x-token", tokenRes.data.token);
+
             Swal.fire({
                 icon: "success",
                 title: "You have signed in with Google successfully!",

@@ -85,6 +85,11 @@ const SignUp = () => {
 
         await axios.post(`${import.meta.env.VITE_API_BASE_URL}/users`, userInfo);
 
+        const tokenResponse = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/jwt`, {
+          email: data.email,
+        });
+        localStorage.setItem("scholar-nest-x-token", tokenResponse.data.token);
+
         Swal.close();
         Swal.fire({
             icon: "success",

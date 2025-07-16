@@ -9,6 +9,7 @@ import SignInWithGoogle from '../components/SignInWithGoogle';
 import useDocumentTitle from '../../../hooks/useDocumentTitle';
 import { AuthContext } from '../../../contexts/AuthContext/AuthContext';
 import Swal from 'sweetalert2';
+import axios from 'axios';
 
 const SignIn = () => {
 
@@ -25,7 +26,12 @@ const SignIn = () => {
         clearErrors();
 
         signInUser(data.email, data.password)
-        .then(() => {
+        .then(async () => {
+            const tokenResponse = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/jwt`, {
+                email: data.email,
+            });
+            localStorage.setItem("scholar-nest-x-token", tokenResponse.data.token);
+
             navigate(`${location.state ? location.state : '/'}`);
             Swal.fire({
                 icon: "success",
