@@ -17,10 +17,10 @@ const TopScholarships = () => {
   if (isLoading) return <Loading />;
 
   return (
-    <div className="py-12 bg-gradient-to-br from-sky-50 to-white">
+    <div className="py-12 bg-base-100">
       <div className="max-w-7xl mx-auto px-4">
         <h2 className="text-3xl font-bold text-center text-primary mb-8">
-          🎓 Top Scholarships for You
+        Top Scholarships for You
         </h2>
 
         {scholarships.length === 0 ? (
