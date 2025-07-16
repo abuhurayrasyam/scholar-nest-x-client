@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, Navigate } from "react-router";
 import RootLayout from "../layouts/RootLayout";
 import NotFound from "../pages/NotFound";
 import Home from "../pages/Home";
@@ -24,6 +24,9 @@ import AllReviews from "../features/dashboard/moderator/pages/AllReviews";
 import AllAppliedScholarships from "../features/dashboard/moderator/pages/AllAppliedScholarships";
 import ManageUsers from "../features/dashboard/admin/pages/ManageUsers";
 import AdminAnalyticsChart from "../features/dashboard/admin/pages/AdminAnalyticsChart";
+import ModeratorOrAdminRoute from "./ModeratorOrAdminRoute";
+import AdminRoute from "./AdminRoute";
+import Forbidden from "../pages/Forbidden";
 
 export const router = createBrowserRouter([
   {
@@ -77,7 +80,7 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <PrivateRoute><Dashboard></Dashboard></PrivateRoute>
+        element: <Navigate to="my-profile" replace />
       },
       {
         path: "my-profile",
@@ -101,28 +104,32 @@ export const router = createBrowserRouter([
       },
       {
         path: "add-scholarship",
-        element: <PrivateRoute><AddScholarship></AddScholarship></PrivateRoute>
+        element: <ModeratorOrAdminRoute><AddScholarship></AddScholarship></ModeratorOrAdminRoute>
       },
       {
         path: "manage-scholarships",
-        element: <PrivateRoute><ManageScholarships></ManageScholarships></PrivateRoute>
+        element: <ModeratorOrAdminRoute><ManageScholarships></ManageScholarships></ModeratorOrAdminRoute>
       },
       {
         path: "all-reviews",
-        element: <PrivateRoute><AllReviews></AllReviews></PrivateRoute>
+        element: <ModeratorOrAdminRoute><AllReviews></AllReviews></ModeratorOrAdminRoute>
       },
       {
         path: "all-applied-scholarships",
-        element: <PrivateRoute><AllAppliedScholarships></AllAppliedScholarships></PrivateRoute>
+        element: <ModeratorOrAdminRoute><AllAppliedScholarships></AllAppliedScholarships></ModeratorOrAdminRoute>
       },
       {
         path: "manage-users",
-        element: <PrivateRoute><ManageUsers></ManageUsers></PrivateRoute>
+        element: <AdminRoute><ManageUsers></ManageUsers></AdminRoute>
       },
       {
         path: "admin-analytics-chart",
-        element: <PrivateRoute><AdminAnalyticsChart></AdminAnalyticsChart></PrivateRoute>
+        element: <AdminRoute><AdminAnalyticsChart></AdminAnalyticsChart></AdminRoute>
       }
     ]
-  }
+  },
+  {
+    path: "/forbidden",
+    Component: Forbidden
+  },
 ]);
