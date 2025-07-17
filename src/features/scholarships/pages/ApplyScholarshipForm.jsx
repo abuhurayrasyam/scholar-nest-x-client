@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { AuthContext } from "../../../contexts/AuthContext/AuthContext";
 import useAxiosSecure from "../../../hooks/useAxiosSecure";
 import Loading from "../../../components/Loading";
+import axios from "axios";
 
 const ApplyScholarshipForm = () => {
   const { id } = useParams();
@@ -57,10 +58,10 @@ const ApplyScholarshipForm = () => {
     setImageUploading(true);
     try {
       if (cloudinaryId) {
-        await axiosSecure.post("/delete-image", { public_id: cloudinaryId });
+        await axios.post(`${import.meta.env.VITE_API_BASE_URL}/delete-image`, { public_id: cloudinaryId });
       }
       const base64 = await toBase64(file);
-      const res = await axiosSecure.post("/upload-image", {
+      const res = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/upload-image`, {
         image: base64,
         type: "applicant-photos",
       });

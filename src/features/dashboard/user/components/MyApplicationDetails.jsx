@@ -11,7 +11,7 @@ const MyApplicationDetails = () => {
   const { data: app, isLoading } = useQuery({
     queryKey: ["my-application", id],
     queryFn: async () => {
-      const res = await axiosSecure.get(`/applications/${id}`);
+      const res = await axiosSecure.get(`/application/${id}/own`);
       return res.data;
     },
   });

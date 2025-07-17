@@ -6,6 +6,7 @@ import Loading from "../../../../components/Loading";
 import EditScholarshipModal from "../components/EditScholarshipModal";
 import ScholarshipDetailsModal from "../components/ScholarshipDetailsModal";
 import useAxiosSecure from "../../../../hooks/useAxiosSecure";
+import axios from "axios";
 
 const ManageScholarships = () => {
   const axiosSecure = useAxiosSecure();
@@ -20,7 +21,7 @@ const ManageScholarships = () => {
   } = useQuery({
     queryKey: ["all-scholarships"],
     queryFn: async () => {
-      const res = await axiosSecure.get(`/scholarships`);
+      const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/scholarships`);
       return res.data.scholarships;
     },
   });
@@ -37,7 +38,7 @@ const ManageScholarships = () => {
     });
 
     if (confirm.isConfirmed) {
-      await axiosSecure.delete(`/scholarships/${id}`);
+      await axiosSecure.delete(`/scholarship/${id}`);
       Swal.fire("Deleted!", "Scholarship has been deleted.", "success");
       refetch();
     }
@@ -45,7 +46,7 @@ const ManageScholarships = () => {
 
   const handleViewDetails = async (id) => {
     try {
-      const res = await axiosSecure.get(`/scholarships/${id}`);
+      const res = await axiosSecure.get(`/scholarship/${id}`);
       setDetailsData(res.data);
       setShowDetailsModal(true);
     } catch (err) {

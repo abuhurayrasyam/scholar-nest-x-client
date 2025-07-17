@@ -1,7 +1,8 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { FaEdit, FaEye, FaTrashAlt, FaStar } from 'react-icons/fa';
 import Swal from 'sweetalert2';
 import { useNavigate } from 'react-router';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import useAxiosSecure from '../../../../hooks/useAxiosSecure';
 import { AuthContext } from '../../../../contexts/AuthContext/AuthContext';
 import ReviewModal from '../components/ReviewModal';
@@ -10,26 +11,22 @@ import Loading from '../../../../components/Loading';
 const MyApplications = () => {
   const axiosSecure = useAxiosSecure();
   const { user } = useContext(AuthContext);
-  const [applications, setApplications] = useState([]);
   const [selectedApp, setSelectedApp] = useState(null);
   const [isReviewOpen, setIsReviewOpen] = useState(false);
-  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
-  useEffect(() => {
-    const fetchApplications = async () => {
-      setLoading(true);
-      try {
-        const res = await axiosSecure.get(`/my-applications/${user.email}`);
-        setApplications(res.data);
-      } catch (error) {
-        Swal.fire('Error', 'Failed to load applications', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchApplications();
-  }, [user, axiosSecure]);
+  const { data: applications = [], isLoading } = useQuery({
+    queryKey: ['my-applications', user?.email],
+    enabled: !!user?.email,
+    queryFn: async () => {
+      const res = await axiosSecure.get(`/my-applications/${user.email}`);
+      return res.data;
+    },
+    onError: () => {
+      Swal.fire('Error', 'Failed to load applications', 'error');
+    }
+  });
 
   const handleEdit = (app) => {
     if (app.applicationStatus === 'pending') {
@@ -51,10 +48,8 @@ const MyApplications = () => {
     });
 
     if (confirm.isConfirmed) {
-      await axiosSecure.patch(`/cancel-application/${id}`);
-      setApplications(prev =>
-        prev.map(app => app._id === id ? { ...app, applicationStatus: 'cancelled' } : app)
-      );
+      await axiosSecure.patch(`/cancel-application/${id}/own`);
+      queryClient.invalidateQueries(['my-applications', user?.email]); // refresh data
       Swal.fire('Cancelled', 'Application has been cancelled.', 'success');
     }
   };
@@ -64,7 +59,7 @@ const MyApplications = () => {
     setIsReviewOpen(true);
   };
 
-  if (loading) {
+  if (isLoading) {
     return <Loading />;
   }
 

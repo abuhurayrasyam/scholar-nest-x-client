@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import Swal from "sweetalert2";
+import useAxiosSecure from "../../../../hooks/useAxiosSecure";
 
 const FeedbackModal = ({ isOpen, onClose, application, onFeedbackSubmit }) => {
+  const axiosSecure = useAxiosSecure();
   const [feedback, setFeedback] = useState(application?.feedback || "");
   const [loading, setLoading] = useState(false);
 
@@ -16,21 +18,22 @@ const FeedbackModal = ({ isOpen, onClose, application, onFeedbackSubmit }) => {
 
     setLoading(true);
     try {
-      const res = await fetch(
-        `${import.meta.env.VITE_API_BASE_URL}/applications/${application._id}/feedback`,
-        {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ feedback }),
-        }
+      const res = await axiosSecure.put(
+        `/application/${application._id}/feedback`,
+        { feedback }
       );
-      if (!res.ok) throw new Error("Failed to submit feedback");
+
+      if (res.status !== 200 && res.status !== 201) {
+        throw new Error("Failed to submit feedback");
+      }
 
       Swal.fire("Success", "Feedback submitted successfully!", "success");
       onFeedbackSubmit();
       onClose();
+
     } catch (err) {
       Swal.fire("Error", err.message || "Something went wrong.", "error");
+
     } finally {
       setLoading(false);
     }

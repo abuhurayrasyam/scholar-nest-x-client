@@ -5,6 +5,7 @@ import Swal from "sweetalert2";
 import useAxiosSecure from "../../../../hooks/useAxiosSecure";
 import Loading from "../../../../components/Loading";
 import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
 
 const EditApplicationForm = () => {
   const { id } = useParams();
@@ -28,7 +29,7 @@ const EditApplicationForm = () => {
   const { isLoading } = useQuery({
     queryKey: ["application", id],
     queryFn: async () => {
-      const res = await axiosSecure.get(`/applications/${id}`);
+      const res = await axiosSecure.get(`/application/${id}/own`);
       const app = res.data;
       setImageUrl(app.photo);
       setCloudinaryId(app.photoPublicId || "");
@@ -64,11 +65,11 @@ const EditApplicationForm = () => {
     try {
       if (selectedFile) {
         if (cloudinaryId) {
-          await axiosSecure.post("/delete-image", { public_id: cloudinaryId });
+          await axios.post(`${import.meta.env.VITE_API_BASE_URL}/delete-image`, { public_id: cloudinaryId });
         }
 
         const base64 = await toBase64(selectedFile);
-        const uploadRes = await axiosSecure.post("/upload-image", {
+        const uploadRes = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/upload-image`, {
           image: base64,
           type: "applicant-photos",
         });
@@ -84,7 +85,7 @@ const EditApplicationForm = () => {
         updatedAt: new Date().toISOString(),
       };
 
-      const res = await axiosSecure.patch(`/applications/${id}`, updatedApp);
+      const res = await axiosSecure.patch(`/update-application/${id}/own`, updatedApp);
       if (res.data.modifiedCount > 0) {
         Swal.close();
         Swal.fire("Updated", "Application updated successfully!", "success");

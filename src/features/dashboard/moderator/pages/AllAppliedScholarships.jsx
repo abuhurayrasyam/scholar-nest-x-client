@@ -38,28 +38,27 @@ const AllAppliedScholarships = () => {
 
   const handleCancel = async (app) => {
     const confirmed = await Swal.fire({
-      title: "Cancel Application?",
+      title: "Reject Application?",
       text: "This action will mark the application as rejected.",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonText: "Yes, cancel it",
+      confirmButtonText: "Yes, reject it",
       cancelButtonText: "No",
     });
 
     if (!confirmed.isConfirmed) return;
 
     try {
-      await axiosSecure.put(`/applications/${app._id}/cancel`);
-      Swal.fire("Cancelled", "Application has been marked as rejected.", "success");
+      await axiosSecure.put(`/application/${app._id}/reject`);
+      Swal.fire("Rejected", "Application has been marked as rejected.", "success");
       refetch();
     } catch (error) {
-      Swal.fire("Error", "Failed to cancel application.", error);
+      Swal.fire("Error", "Failed to reject application.", error);
     }
   };
 
   if (isLoading) return <Loading />;
 
-  // Sort applications
   const sortedApps = [...applications]?.sort((a, b) => {
     if (sortBy === "appliedAt") {
       return new Date(b.appliedAt) - new Date(a.appliedAt);
@@ -76,7 +75,6 @@ const AllAppliedScholarships = () => {
         All Applied Scholarships
       </h1>
 
-      {/* Filter Dropdown */}
       <div className="flex justify-center mb-6">
         <select
           value={sortBy}
@@ -140,7 +138,7 @@ const AllAppliedScholarships = () => {
                     <FaCommentDots />
                   </button>
                   <button
-                    title="Cancel"
+                    title="Reject"
                     className="btn btn-sm btn-error btn-outline"
                     onClick={() => handleCancel(app)}
                   >
@@ -153,7 +151,6 @@ const AllAppliedScholarships = () => {
         </table>
       </div>
 
-      {/* Modals */}
       <AppliedDetailsModal
         isOpen={isDetailsOpen}
         onClose={() => setIsDetailsOpen(false)}

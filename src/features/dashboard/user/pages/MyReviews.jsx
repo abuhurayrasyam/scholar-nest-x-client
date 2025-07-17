@@ -15,7 +15,7 @@ const MyReviews = () => {
   const { data: reviews = [], isLoading } = useQuery({
     queryKey: ["reviews", user.email],
     queryFn: async () => {
-      const res = await axiosSecure.get(`/reviews/user/${user.email}`);
+      const res = await axiosSecure.get(`/my-reviews/${user.email}`);
       return res.data;
     },
     enabled: !!user.email,

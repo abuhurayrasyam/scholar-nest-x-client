@@ -1,6 +1,5 @@
 import { useParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
 import { FaStar } from "react-icons/fa";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
@@ -9,16 +8,18 @@ import "swiper/css/pagination";
 import Loading from "../../../components/Loading";
 import ScholarshipDetailsCard from "../components/ScholarshipDetailsCard";
 import useDocumentTitle from "../../../hooks/useDocumentTitle";
+import useAxiosSecure from "../../../hooks/useAxiosSecure";
 
 const ScholarshipDetails = () => {
   useDocumentTitle("ScholarNestX | Scholarship Details");
   const { id } = useParams();
+  const axiosSecure = useAxiosSecure();
 
   const { data, isLoading} = useQuery({
     queryKey: ["scholarship-details", id],
     queryFn: async () => {
-      const res = await axios.get(
-        `${import.meta.env.VITE_API_BASE_URL}/scholarships/${id}`
+      const res = await axiosSecure.get(
+        `/scholarship/${id}`
       );
       return res.data;
     },
@@ -52,7 +53,7 @@ const ScholarshipDetails = () => {
                 delay: 3000,
                 disableOnInteraction: false,
                 }}
-                loop={true}
+                loop={reviews.length > 2}
                 spaceBetween={20}
                 breakpoints={{
                 640: { slidesPerView: 1 },

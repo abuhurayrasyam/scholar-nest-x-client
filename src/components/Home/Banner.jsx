@@ -19,7 +19,7 @@ const Banner = () => {
       <Swiper
         modules={[Autoplay, Pagination]}
         slidesPerView={1}
-        loop
+        loop={slides.length > 2}
         pagination={{ clickable: true }}
         autoplay={{ delay: 4000, disableOnInteraction: false }}
         className="rounded-none"

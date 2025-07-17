@@ -3,9 +3,11 @@ import { useForm } from 'react-hook-form';
 import Swal from 'sweetalert2';
 import axios from 'axios';
 import { AuthContext } from '../../../../contexts/AuthContext/AuthContext';
+import useAxiosSecure from '../../../../hooks/useAxiosSecure';
 
 const AddScholarship = () => {
   const { register, handleSubmit, formState: { errors }, reset } = useForm();
+  const axiosSecure = useAxiosSecure();
   const { user } = useContext(AuthContext);
   const [preview, setPreview] = useState(null);
   const [imageUrl, setImageUrl] = useState('');
@@ -52,7 +54,7 @@ const AddScholarship = () => {
       postDate: new Date().toISOString(),
     };
     try {
-      const res = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/scholarships`, scholarship);
+      const res = await axiosSecure.post(`/scholarships`, scholarship);
       if (res.data.insertedId) {
         Swal.fire("Added", "Scholarship added successfully", "success");
         reset();

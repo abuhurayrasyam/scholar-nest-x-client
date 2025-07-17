@@ -74,7 +74,7 @@ const EditScholarshipModal = ({ isOpen, onClose, scholarship, refetch }) => {
     };
 
     try {
-      const res = await axiosSecure.put(`/scholarships/${scholarship._id}`, updated);
+      const res = await axiosSecure.put(`/scholarship/${scholarship._id}`, updated);
       if (res.data.modifiedCount > 0) {
         Swal.fire("Updated", "Scholarship updated successfully", "success");
         refetch();
