@@ -121,7 +121,7 @@ const AllReviews = () => {
 
             <button
               onClick={() => handleDelete(review._id)}
-              className="absolute top-4 right-4 p-2 bg-white rounded-full shadow-md text-red-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-red-50 hover:text-red-600"
+              className="absolute top-4 right-4 p-2 bg-white rounded-full shadow-md text-red-500 transition-opacity duration-300"
             >
               <FaTrash className="text-sm" />
             </button>
