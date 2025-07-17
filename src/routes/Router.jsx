@@ -12,7 +12,6 @@ import Payment from "../features/payment/pages/Payment";
 import TermsAndConditions from "../pages/TermsAndConditions";
 import PrivateRoute from "./PrivateRoute";
 import DashboardLayout from "../layouts/DashboardLayout";
-import Dashboard from "../features/dashboard/Dashboard";
 import AddScholarship from "../features/dashboard/moderator/pages/AddScholarship";
 import MyApplications from "../features/dashboard/user/pages/MyApplications";
 import EditApplicationForm from "../features/dashboard/user/components/EditApplicationForm";
