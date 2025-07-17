@@ -13,10 +13,12 @@ import {
 } from "recharts";
 import useAxiosSecure from "../../../../hooks/useAxiosSecure";
 import Loading from "../../../../components/Loading";
+import useDocumentTitle from "../../../../hooks/useDocumentTitle";
 
 const COLORS = ["#F4D58D", "#8E9AAF", "#4C7ED6", "#FF8042", "#A28BE7", "#E86157"];
 
 const AdminAnalyticsChart = () => {
+  useDocumentTitle("ScholarNestX | Admin Analytics Chart");
   const axiosSecure = useAxiosSecure();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -45,6 +47,8 @@ const AdminAnalyticsChart = () => {
     };
 
     fetchAnalytics();
+
+    window.scrollTo(0, 0);
   }, [axiosSecure]);
 
   if (loading) return <Loading />;

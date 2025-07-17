@@ -180,13 +180,18 @@ const EditScholarshipModal = ({ isOpen, onClose, scholarship, refetch }) => {
           </div>
 
           <div>
-            <label className="label">Service Charge (Optional)</label>
+            <label className="label">Service Charge</label>
             <input {...register("serviceCharge")} className="input input-bordered w-full" />
           </div>
 
           <div>
             <label className="label">Tuition Fees (Optional)</label>
             <input {...register("tuitionFees")} className="input input-bordered w-full" />
+          </div>
+
+          <div>
+              <label className="label">Descriptions (Optional)</label>
+              <input type="text" {...register("description")} className="input bg-base-300 input-bordered w-full" placeholder="Descriptions" />
           </div>
 
           <div>

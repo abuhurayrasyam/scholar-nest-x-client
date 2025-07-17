@@ -4,8 +4,10 @@ import Swal from "sweetalert2";
 import { FaTrash, FaExclamationCircle } from "react-icons/fa";
 import useAxiosSecure from "../../../../hooks/useAxiosSecure";
 import Loading from "../../../../components/Loading";
+import useDocumentTitle from "../../../../hooks/useDocumentTitle";
 
 const ManageUsers = () => {
+  useDocumentTitle("ScholarNestX | Manage Users");
   const axiosSecure = useAxiosSecure();
   const [roleFilter, setRoleFilter] = useState("all");
   const [openDropdownId, setOpenDropdownId] = useState(null);
@@ -70,6 +72,11 @@ const ManageUsers = () => {
   const filteredUsers = roleFilter === "all"
     ? users
     : users.filter((u) => u.role === roleFilter);
+
+
+  useEffect(() => {
+        window.scrollTo(0, 0);
+  }, []);
 
   if (isLoading) return <Loading />;
 

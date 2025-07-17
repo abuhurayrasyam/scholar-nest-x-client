@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { FaEdit, FaEye, FaTrashAlt, FaStar } from 'react-icons/fa';
 import Swal from 'sweetalert2';
 import { useNavigate } from 'react-router';
@@ -7,8 +7,10 @@ import useAxiosSecure from '../../../../hooks/useAxiosSecure';
 import { AuthContext } from '../../../../contexts/AuthContext/AuthContext';
 import ReviewModal from '../components/ReviewModal';
 import Loading from '../../../../components/Loading';
+import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 
 const MyApplications = () => {
+  useDocumentTitle("ScholarNestX | My Applications");
   const axiosSecure = useAxiosSecure();
   const { user } = useContext(AuthContext);
   const [selectedApp, setSelectedApp] = useState(null);
@@ -27,6 +29,10 @@ const MyApplications = () => {
       Swal.fire('Error', 'Failed to load applications', 'error');
     }
   });
+
+  useEffect(() => {
+        window.scrollTo(0, 0);
+  }, []);
 
   const handleEdit = (app) => {
     if (app.applicationStatus === 'pending') {

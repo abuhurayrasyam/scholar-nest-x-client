@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import Swal from "sweetalert2";
 import { FaEdit, FaEye, FaTrash } from "react-icons/fa";
@@ -7,8 +7,10 @@ import EditScholarshipModal from "../components/EditScholarshipModal";
 import ScholarshipDetailsModal from "../components/ScholarshipDetailsModal";
 import useAxiosSecure from "../../../../hooks/useAxiosSecure";
 import axios from "axios";
+import useDocumentTitle from "../../../../hooks/useDocumentTitle";
 
 const ManageScholarships = () => {
+  useDocumentTitle("ScholarNestX | Manage Scholarships");
   const axiosSecure = useAxiosSecure();
   const [editingScholarship, setEditingScholarship] = useState(null);
   const [detailsData, setDetailsData] = useState(null);
@@ -53,6 +55,10 @@ const ManageScholarships = () => {
       Swal.fire("Error", "Failed to fetch details", err);
     }
   };
+
+  useEffect(() => {
+        window.scrollTo(0, 0);
+  }, []);
 
   if (isLoading) return <Loading />;
 

@@ -1,11 +1,13 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import Swal from 'sweetalert2';
 import axios from 'axios';
 import { AuthContext } from '../../../../contexts/AuthContext/AuthContext';
 import useAxiosSecure from '../../../../hooks/useAxiosSecure';
+import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 
 const AddScholarship = () => {
+  useDocumentTitle("ScholarNestX | Add Scholarship");
   const { register, handleSubmit, formState: { errors }, reset } = useForm();
   const axiosSecure = useAxiosSecure();
   const { user } = useContext(AuthContext);
@@ -49,7 +51,6 @@ const AddScholarship = () => {
       ...data,
       applicationFees: Number(data.applicationFees),
       serviceCharge: Number(data.serviceCharge),
-      deadline: new Date(data.deadline).toISOString(),
       logo: imageUrl,
       postDate: new Date().toISOString(),
     };
@@ -66,6 +67,10 @@ const AddScholarship = () => {
       Swal.fire("Error", "Failed to add scholarship", error);
     }
   };
+
+  useEffect(() => {
+        window.scrollTo(0, 0);
+  }, []);
 
   return (
     <div className="min-h-screen bg-base-100 py-10 px-5 md:px-20">
@@ -192,6 +197,11 @@ const AddScholarship = () => {
             <div>
               <label className="label">Tuition Fees (Optional)</label>
               <input type="text" {...register("tuitionFees")} className="input bg-base-300 input-bordered w-full" placeholder="Ex: $1000 / Semester" />
+            </div>
+
+            <div className='md:col-span-2'>
+              <label className="label">Descriptions (Optional)</label>
+              <input type="text" {...register("description")} className="input bg-base-300 input-bordered w-full" placeholder="Descriptions" />
             </div>
             
             <div className="md:col-span-2 flex justify-center">

@@ -4,6 +4,7 @@ import Logo from '../components/Logo';
 import { FaChartBar, FaEdit, FaListAlt, FaPlus, FaStar, FaUser, FaUsers, FaWpforms } from 'react-icons/fa';
 import useUserRole from '../hooks/useUserRole';
 import Loading from '../components/Loading';
+import SignOut from '../features/auth/components/SignOut';
 
 const DashboardLayout = () => {
 
@@ -65,7 +66,8 @@ const DashboardLayout = () => {
                             </svg>
                         </label>
                     </div>
-                    <div className="mx-2 flex-1 px-2 lg:hidden text-primary font-bold">Dashboard</div>
+                    <div className="mx-2 flex-1 px-2 text-md md:text-xl text-primary font-bold">Dashboard</div>
+                    <div className='flex justify-end'><SignOut></SignOut></div>
                 </div>
                 <div className='bg-base-100 min-h-screen'>
                     <Outlet></Outlet>

@@ -1,12 +1,14 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { FaEdit, FaTrash } from "react-icons/fa";
 import Swal from "sweetalert2";
 import { AuthContext } from "../../../../contexts/AuthContext/AuthContext";
 import useAxiosSecure from "../../../../hooks/useAxiosSecure";
 import Loading from "../../../../components/Loading";
+import useDocumentTitle from "../../../../hooks/useDocumentTitle";
 
 const MyReviews = () => {
+  useDocumentTitle("ScholarNestX | My Reviews");
   const { user } = useContext(AuthContext);
   const axiosSecure = useAxiosSecure();
   const queryClient = useQueryClient();
@@ -20,6 +22,10 @@ const MyReviews = () => {
     },
     enabled: !!user.email,
   });
+
+  useEffect(() => {
+        window.scrollTo(0, 0);
+  }, []);
 
   const deleteMutation = useMutation({
     mutationFn: async (id) => {

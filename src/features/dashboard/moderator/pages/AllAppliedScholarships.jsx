@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { FaEye, FaCommentDots, FaTimes } from "react-icons/fa";
 import Swal from "sweetalert2";
@@ -6,8 +6,10 @@ import useAxiosSecure from "../../../../hooks/useAxiosSecure";
 import AppliedDetailsModal from "../components/AppliedDetailsModal";
 import FeedbackModal from "../components/FeedbackModal";
 import Loading from "../../../../components/Loading";
+import useDocumentTitle from "../../../../hooks/useDocumentTitle";
 
 const AllAppliedScholarships = () => {
+  useDocumentTitle("ScholarNestX | All Applied Scholarships");
   const axiosSecure = useAxiosSecure();
   const [selectedApplication, setSelectedApplication] = useState(null);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
@@ -56,6 +58,10 @@ const AllAppliedScholarships = () => {
       Swal.fire("Error", "Failed to reject application.", error);
     }
   };
+
+  useEffect(() => {
+        window.scrollTo(0, 0);
+  }, []);
 
   if (isLoading) return <Loading />;
 

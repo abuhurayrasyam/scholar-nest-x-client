@@ -33,6 +33,8 @@ const TopScholarships = () => {
     queryFn: fetchTopScholarships,
   });
 
+  console.log(scholarships)
+
   if (isLoading) return <Loading />;
 
   return (
