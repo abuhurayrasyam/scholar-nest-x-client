@@ -41,11 +41,11 @@ const HowItWorks = () => {
   ];
 
   return (
-    <section className="py-12 px-4 bg-base-100">
+    <section className="pt-12 pb-10 px-4 bg-base-100">
       <div className="max-w-7xl mx-auto">
         <h2 className="text-3xl font-bold text-center mb-12 text-primary">How It Works</h2>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 w-11/12 mx-auto">
           {steps.map((step) => (
             <div
               key={step.id}

@@ -20,7 +20,7 @@ const PaymentCheckoutForm = () => {
     const {isPending, data: applicationInfo = {}} = useQuery({
         queryKey: ['applications', applicationId],
         queryFn: async() => {
-            const res = await axiosSecure.get(`/applications/${applicationId}`);
+            const res = await axiosSecure.get(`/application/${applicationId}/own`);
             return res.data;
         }
     });
@@ -57,6 +57,15 @@ const PaymentCheckoutForm = () => {
             setError('');
             console.log(paymentMethod);
 
+            Swal.fire({
+                title: 'Processing Your Payment',
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
             const res = await axiosSecure.post('/create-payment-intent', {
                 amountInCents,
                 applicationId
@@ -92,13 +101,14 @@ const PaymentCheckoutForm = () => {
 
                     const paymentRes = await axiosSecure.post('/payments', paymentData);
                     if (paymentRes.data.insertedId) {
+                        Swal.close();
                         await Swal.fire({
                             icon: 'success',
                             title: 'Payment Successful!',
                             html: `<strong>Transaction ID:</strong> <code>${transactionId}</code>`,
                             confirmButtonText: 'Go to My Applications',
                         });
-                        navigate('/dashboard');
+                        navigate('/dashboard/my-applications');
                     }
                 }
             }

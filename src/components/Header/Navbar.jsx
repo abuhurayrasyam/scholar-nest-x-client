@@ -3,10 +3,21 @@ import { Link, NavLink } from 'react-router';
 import { AuthContext } from '../../contexts/AuthContext/AuthContext';
 import Logo from '../Logo';
 import SignOut from '../../features/auth/components/SignOut';
+import UserAvatarTooltip from './UserAvatarTooltip';
+import useUserRole from '../../hooks/useUserRole';
+import Loading from '../Loading';
 
 const Navbar = () => {
 
     const {user} = useContext(AuthContext);
+
+    const { role, roleLoading } = useUserRole();
+
+    const dashboardNameMap = {
+        admin: 'Admin Dashboard',
+        moderator: 'Moderator Dashboard',
+        user: 'User Dashboard',
+    };
 
     const navLinks = (
         <>
@@ -14,6 +25,8 @@ const Navbar = () => {
             <NavLink to={'/all-scholarship'} className={'m-2 cursor-pointer text-[15px] text-neutral hover:text-secondary font-bold'}>All Scholarship</NavLink>
         </>
     )
+
+    if (roleLoading) return <Loading></Loading>;
 
     return (
         <div className="bg-base-200 shadow-sm">
@@ -38,7 +51,7 @@ const Navbar = () => {
                     {
                         user ? (
                             <>
-                                <Link to={'/dashboard'} className="btn bg-primary text-white hover:bg-secondary mr-2">Dashboard</Link>
+                                <Link to={'/dashboard'} className="btn bg-primary text-white hover:bg-secondary mr-2">{dashboardNameMap[role] || 'User Dashboard'}</Link>
                                 <SignOut></SignOut>
                             </>
                         ) : (
@@ -47,18 +60,29 @@ const Navbar = () => {
                             </>
                         )
                     }
+                    <div className='hidden lg:block ml-1'><UserAvatarTooltip></UserAvatarTooltip></div>
                 </div>
-                <div className="navbar-end block lg:hidden">
+                <div className="navbar-end block lg:hidden space-x-1.5 items-center">
                     {
                         user ? (
                             <>
-                                <Link to={'/dashboard'} className="btn bg-primary text-white hover:bg-secondary mr-2">Dashboard</Link>
-                                <SignOut></SignOut>
+                                <div className="dropdown flex justify-end">
+                                <div tabIndex={0} role="button" className="text-secondary p-3 lg:hidden">
+                                    <UserAvatarTooltip></UserAvatarTooltip>
+                                </div>
+                                <ul
+                                tabIndex={0}
+                                className="menu menu-sm dropdown-content bg-primary rounded-box z-1 mt-3 w-52 p-2 shadow right-0"
+                                >
+                                    <Link to={'/dashboard'} className="btn bg-primary text-white hover:bg-secondary mb-2">{dashboardNameMap[role] || 'User Dashboard'}</Link>
+                                    <SignOut></SignOut>
+                                </ul>
+                            </div>
                             </>
                         ) : (
-                            <>
-                                <Link to={'/auth/signin'} className="btn bg-primary hover:bg-secondary text-white mr-2">SignIn</Link>
-                            </>
+                            <div className='flex justify-end items-center'>
+                            <Link to={'/auth/signin'} className="btn bg-primary hover:bg-secondary text-white mr-2">SignIn</Link>
+                            </div>
                         )
                     }
                 </div>

@@ -60,7 +60,7 @@ const SignUp = () => {
   const onSubmit = async (data) => {
     try {
         Swal.fire({
-            title: 'Creating Your Account...',
+            title: 'Creating Your Account',
             allowOutsideClick: false,
             allowEscapeKey: false,
             didOpen: () => {

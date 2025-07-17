@@ -9,6 +9,7 @@ import Loading from "../../../components/Loading";
 import ScholarshipDetailsCard from "../components/ScholarshipDetailsCard";
 import useDocumentTitle from "../../../hooks/useDocumentTitle";
 import useAxiosSecure from "../../../hooks/useAxiosSecure";
+import { useEffect } from "react";
 
 const ScholarshipDetails = () => {
   useDocumentTitle("ScholarNestX | Scholarship Details");
@@ -24,6 +25,10 @@ const ScholarshipDetails = () => {
       return res.data;
     },
   });
+
+  useEffect(() => {
+      window.scrollTo(0, 0);
+  }, []);
 
   if (isLoading) return <Loading></Loading>;
 

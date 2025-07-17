@@ -3,11 +3,9 @@ import React from 'react';
 const TermsAndConditions = () => {
   return (
     <div
-      className="min-h-screen p-8"
-      style={{ backgroundColor: 'var(--color-base-200)', color: 'var(--color-neutral)' }}
+      className="min-h-screen p-8 bg-base-100"
     >
       <div className="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-md"
-        style={{ borderColor: 'var(--color-primary)', borderWidth: '1px' }}
       >
         <h1
           className="text-4xl font-bold mb-6"

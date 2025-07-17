@@ -5,8 +5,10 @@ import { FaSearch } from "react-icons/fa";
 import ScholarshipCard from "../components/ScholarshipCard";
 import Loading from "../../../components/Loading";
 import Pagination from "../components/Pagination";
+import useDocumentTitle from "../../../hooks/useDocumentTitle";
 
 const AllScholarships = () => {
+  useDocumentTitle("ScholarNestX | All Scholarships");
   const [searchTerm, setSearchTerm] = useState("");
   const [queryTerm, setQueryTerm] = useState("");
   const [page, setPage] = useState(1);
@@ -21,6 +23,8 @@ const AllScholarships = () => {
     if (searchTerm.trim() === "") {
       setQueryTerm("");
     }
+
+    window.scrollTo(0, 0);
   }, [searchTerm]);
 
   const { data = {}, isLoading } = useQuery({
@@ -40,8 +44,8 @@ const AllScholarships = () => {
   const { scholarships = [], totalPages = 1 } = data;
 
   return (
-    <div className="container mx-auto px-4 py-10">
-      <div className="mb-8 flex items-center gap-3 max-w-xl mx-auto">
+    <div className="container mx-auto w-11/12 py-10">
+      <div className="mb-8 flex items-center gap-3 w-11/12 mx-auto">
         <input
           type="text"
           placeholder="Search by Scholarship, University, or Degree"
@@ -58,7 +62,7 @@ const AllScholarships = () => {
         <Loading></Loading>
       ) : scholarships.length > 0 ? (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-6 w-11/12 mx-auto">
             {scholarships.map((scholarship) => (
               <ScholarshipCard key={scholarship._id} scholarship={scholarship} />
             ))}
