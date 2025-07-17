@@ -48,7 +48,7 @@ const AllReviews = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
-      <h2 className="text-2xl font-bold text-primary text-center mb-8">All Reviews</h2>
+      <h2 className="text-2xl font-bold text-primary text-center mb-8">Manage Reviews</h2>
 
       {reviews.length === 0 ? (
         <p className="text-center text-gray-500">No reviews available.</p>

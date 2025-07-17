@@ -16,28 +16,28 @@ const DashboardLayout = () => {
 
     const navLinks = (
     <>
-        <NavLink to="/dashboard/my-profile" className="flex text-sm md:text-xl items-center gap-2 mb-2"><FaUser /> My Profile</NavLink>
+        <NavLink to="/dashboard/my-profile" className="flex text-sm md:text-lg items-center gap-2 mb-2"><FaUser /> My Profile</NavLink>
 
         {role === 'user' && (
         <>
-            <NavLink to="/dashboard/my-applications" className="flex text-sm md:text-xl items-center gap-2 mb-2"><FaWpforms /> My Applications</NavLink>
-            <NavLink to="/dashboard/my-reviews" className="flex text-sm md:text-xl items-center gap-2 mb-2"><FaStar /> My Reviews</NavLink>
+            <NavLink to="/dashboard/my-applications" className="flex text-sm md:text-lg items-center gap-2 mb-2"><FaWpforms /> My Applications</NavLink>
+            <NavLink to="/dashboard/my-reviews" className="flex text-sm md:text-lg items-center gap-2 mb-2"><FaStar /> My Reviews</NavLink>
         </>
         )}
 
         {(role === 'moderator' || role === 'admin') && (
         <>
-            <NavLink to="/dashboard/add-scholarship" className="flex text-sm md:text-xl items-center gap-2 mb-2"><FaPlus /> Add Scholarship</NavLink>
-            <NavLink to="/dashboard/manage-scholarships" className="flex text-sm md:text-xl items-center gap-2 mb-2"><FaEdit /> Manage Scholarships</NavLink>
-            <NavLink to="/dashboard/all-reviews" className="flex text-sm md:text-xl items-center gap-2 mb-2"><FaStar /> All Reviews</NavLink>
-            <NavLink to="/dashboard/all-applied-scholarships" className="flex text-sm md:text-xl items-center gap-2 mb-2"><FaListAlt /> All Applied Scholarships</NavLink>
+            <NavLink to="/dashboard/add-scholarship" className="flex text-sm md:text-lg items-center gap-2 mb-2"><FaPlus /> Add Scholarship</NavLink>
+            <NavLink to="/dashboard/manage-scholarships" className="flex text-sm md:text-lg items-center gap-2 mb-2"><FaEdit /> Manage Scholarships</NavLink>
+            <NavLink to="/dashboard/all-reviews" className="flex text-sm md:text-lg items-center gap-2 mb-2"><FaStar /> Manage Reviews</NavLink>
+            <NavLink to="/dashboard/all-applied-scholarships" className="flex text-sm md:text-lg items-center gap-2 mb-2"><FaListAlt /> Manage Applied Applications</NavLink>
         </>
         )}
 
         {role === 'admin' && (
         <>
-            <NavLink to="/dashboard/manage-users" className="flex text-sm md:text-xl items-center gap-2 mb-2"><FaUsers /> Manage Users</NavLink>
-            <NavLink to="/dashboard/admin-analytics-chart" className="flex text-sm md:text-xl items-center gap-2 mb-2"><FaChartBar /> Admin Analytics Chart</NavLink>
+            <NavLink to="/dashboard/manage-users" className="flex text-sm md:text-lg items-center gap-2 mb-2"><FaUsers /> Manage Users</NavLink>
+            <NavLink to="/dashboard/admin-analytics-chart" className="flex text-sm md:text-lg items-center gap-2 mb-2"><FaChartBar /> Admin Analytics Chart</NavLink>
         </>
         )}
     </>
